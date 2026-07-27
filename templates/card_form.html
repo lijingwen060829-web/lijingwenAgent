@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}新建卡片 - 个人知识卡片管理系统{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← 返回首页</a>
+
+<section class="form-card">
+    <p class="eyebrow">新增内容</p>
+    <h1>新建知识卡片</h1>
+    <p class="form-help">先填写最基础的信息，提交后会临时保存在 Python 内存列表中。</p>
+
+    <form method="post" class="card-form">
+        <label for="title">标题</label>
+        <input id="title" name="title" type="text" placeholder="例如：Python 列表基础" required>
+
+        <label for="content">内容</label>
+        <textarea id="content" name="content" rows="8" placeholder="写下这张卡片的完整内容" required></textarea>
+
+        <label for="category">分类</label>
+        <input id="category" name="category" type="text" placeholder="例如：Python">
+
+        <label for="tags">标签</label>
+        <input id="tags" name="tags" type="text" placeholder="多个标签用英文逗号分隔，例如：基础, Flask, Web">
+
+        <button class="primary-button" type="submit">保存卡片</button>
+    </form>
+</section>
+{% endblock %}

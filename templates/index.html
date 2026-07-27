@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 个人知识卡片管理系统{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <p class="eyebrow">Flask 入门项目</p>
+    <h1>个人知识卡片管理系统</h1>
+    <p class="hero-text">这里先用 Python 列表模拟几张知识卡片，点击卡片可以查看完整内容，也可以新建自己的卡片。</p>
+    <a class="primary-button" href="{{ url_for('new_card') }}">新建知识卡片</a>
+</section>
+
+<section class="cards-section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">知识卡片列表</p>
+            <h2>最近整理的卡片</h2>
+        </div>
+        <span class="card-count">共 {{ cards|length }} 张</span>
+    </div>
+
+    <div class="card-grid">
+        {% for card in cards %}
+        <article class="knowledge-card">
+            <div class="card-topline">
+                <span class="category-badge">{{ card.category }}</span>
+            </div>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.summary }}</p>
+            <div class="tag-list">
+                {% for tag in card.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            <a class="detail-link" href="{{ url_for('card_detail', card_id=card.id) }}">查看详情</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
