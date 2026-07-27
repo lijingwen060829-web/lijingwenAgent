@@ -22,3 +22,12 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Python 缓存和虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+
+# Flask 本地运行文件
+instance/
+.env
